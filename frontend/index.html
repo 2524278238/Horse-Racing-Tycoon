@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>赛马大富翁地图</title>
+  </head>
+  <body>
+    <div class="container" aria-label="赛马大富翁容器">
+      <section id="setupScreen" class="setup-screen" aria-label="开始游戏界面">
+        <h1>赛马大富翁</h1>
+        <p class="setup-subtitle">先选玩家数，再轮流选择不重复的马匹角色。</p>
+
+        <div class="player-count-panel">
+          <h2>1. 选择玩家数</h2>
+          <div id="countButtons" class="count-buttons">
+            <button class="count-btn" data-count="2" type="button">2 人</button>
+            <button class="count-btn" data-count="3" type="button">3 人</button>
+            <button class="count-btn" data-count="4" type="button">4 人</button>
+          </div>
+        </div>
+
+        <div id="selectionPanel" class="selection-panel hidden">
+          <h2>2. 轮流选马</h2>
+          <p id="selectionHint" class="selection-hint"></p>
+          <div id="horseOptions" class="horse-options"></div>
+          <div id="pickedList" class="picked-list"></div>
+          <button id="startGameBtn" class="start-game-btn hidden" type="button">进入游戏地图</button>
+        </div>
+      </section>
+
+      <section id="gameScreen" class="game-screen hidden" aria-label="游戏地图界面">
+        <div id="board" class="board" aria-label="大富翁环形格子地图"></div>
+
+        <div id="playerCards" class="player-cards" aria-label="玩家卡片"></div>
+
+        <section class="event-log" aria-label="事件日志">
+          <h3>事件日志</h3>
+          <ul id="eventLogList"></ul>
+        </section>
+      </section>
+
+      <section id="agentPopup" class="agent-popup hidden" aria-label="Agent播报弹窗" role="dialog" aria-modal="true">
+        <div class="agent-popup-backdrop" data-close="true"></div>
+        <article class="agent-popup-panel">
+          <header class="agent-popup-header">
+            <div class="agent-popup-title-wrap">
+              <h3 id="agentPopupTitle" class="agent-popup-title">赛场播报</h3>
+              <span id="agentPopupMood" class="agent-popup-mood">情绪：平静</span>
+            </div>
+            <button id="agentPopupClose" class="agent-popup-close" type="button" aria-label="关闭弹窗">×</button>
+          </header>
+          <div id="agentPopupBody" class="agent-popup-body"></div>
+          <footer class="agent-popup-footer">
+            <button id="agentPopupConfirm" class="agent-popup-confirm" type="button">继续游戏</button>
+          </footer>
+        </article>
+      </section>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
